@@ -67,58 +67,44 @@ Clients should not rely on these headers always being present on `429` responses
 
 ## Response Schema
 
-All API responses use a consistent top-level JSON envelope:
-
-```json
-{
-  "status": 200,
-  "data": {}
-}
-```
-
-For error responses, the envelope switches from `data` to `error`:
-
-```json
-{
-  "status": 422,
-  "error": "The nr field is required."
-}
-```
-
 ### Successful responses
 
 ```json
 {
   "status": 200,
-  "data": "<endpoint-specific payload>"
+  "message": "OK",
+  "data": {}
 }
 ```
 
-Field reference:
-
 - `status` is the HTTP status code.
-- `data` contains the endpoint payload. It can be a number, string, object, array, or `null`.
+- `message` briefly describes the result.
+- `data` contains the payload described in the endpoint reference.
+
+File downloads use the content type documented for the endpoint.
 
 ### Error responses
 
 ```json
 {
   "status": 401,
-  "error": "Authentication failed"
+  "message": "Authentication failed",
+  "data": null,
+  "error": "authentication_failed"
 }
 ```
 
-Field reference:
-
 - `status` is the HTTP status code.
-- `error` contains the error payload. In most cases it is a string.
+- `message` is a human-readable explanation.
+- `data` is usually `null`. Some endpoints may return additional details.
+- `error` is a stable, machine-readable code. Use it to handle specific errors in your integration.
 
 ---
 
 ## HTTP Status Codes
 
 - <Badge color="green">200 OK</Badge> for successful reads.
-- <Badge color="green">201 Created</Badge> when at least one file was attached successfully.
+- <Badge color="green">201 Created</Badge> when request succeeded and created one or more resources.
 - <Badge color="red">401 Unauthorized</Badge> when authentication fails.
 - <Badge color="red">404 Not Found</Badge> when a route or requested order does not exist.
 - <Badge color="red">405 Method Not Allowed</Badge> when the route exists but the HTTP method is wrong.
