@@ -36,7 +36,7 @@
     "primary": {
       "type": "button",
       "label": "Home",
-      "href": "https://smartcp.org"
+      "href": "https://smartcp.org?utm_source=docs.smartcp.org&utm_content=header-link"
     }
   },
   "footer": {
@@ -45,7 +45,7 @@
       "youtube": "https://www.youtube.com/@smartcp-org",
       "facebook": "https://www.facebook.com/www.smartcp.org",
       "instagram": "https://www.instagram.com/smartcp_org",
-      "website": "https://www.smartcp.org/"
+      "website": "https://smartcp.org?utm_source=docs.smartcp.org&utm_content=footer-link"
     }
   },
   "contextual": {
